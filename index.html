@@ -1,0 +1,1482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ludo Parky Kids</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    html {
+    scroll-behavior: smooth;
+}
+    font-family:Fredoka,sans-serif;
+    background:linear-gradient(#8fd3ff,#fff);
+    overflow-x:hidden;
+    color:#333;
+}
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    background:#fff9;
+    backdrop-filter:blur(8px);
+    display:flex;
+    justify-content:space-between;
+    padding:15px 8%;
+    z-index:10;
+}
+
+nav a{
+    text-decoration:none;
+    margin:0 10px;
+    color:#444;
+    font-weight:bold;
+    
+    /* Agregamos esto para habilitar el efecto de movimiento fluido */
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    position:relative;
+}
+
+.hero img{
+    max-width:420px;
+    width:90%;
+    animation:float 4s ease-in-out infinite;
+}
+
+h1{
+    font-size:3rem;
+    color:#ff4f9a;
+}
+
+/* ===== NUEVA ANIMACIÓN DIVERTIDA PARA EL BOTÓN COMENZAR ===== */
+.btn-comenzar {
+    margin-top: 20px;
+    background: #52d13d;
+    color: #fff;
+    padding: 15px 35px;
+    border-radius: 40px;
+    text-decoration: none;
+    display: inline-block;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 8px 20px rgba(82, 209, 61, 0.4);
+    transition: all 0.3s ease;
+    /* Efecto latido / pulso continuo y amigable */
+    animation: pulse-button 2s infinite ease-in-out;
+}
+
+.btn-comenzar:hover {
+    transform: scale(1.1) rotate(-2deg); /* Se agranda un poco y se inclina juguetonamente */
+    background: #44be30;
+    box-shadow: 0 12px 25px rgba(82, 209, 61, 0.6);
+    animation-play-state: paused; /* El latido se detiene al posar el cursor */
+}
+
+/* Los movimientos del latido */
+@keyframes pulse-button {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 8px 20px rgba(82, 209, 61, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 12px 28px rgba(82, 209, 61, 0.6);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 8px 20px rgba(82, 209, 61, 0.4);
+    }
+}
+
+section{
+    padding:90px 8%;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#fff;
+    border-radius:20px;
+    padding:15px;
+    text-align:center;
+    box-shadow:0 8px 18px #0002;
+    transition:.3s;
+}
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card img{
+    width:30%;
+    height:auto;
+    display:block;
+    border-radius:15px;
+}
+
+/* Nueva clase para ver las imágenes verticales completas sin recortar */
+.card img.full-img {
+    height: 280px;
+    object-fit: contain;
+    background-color: #fcfcfc;
+}
+details{
+    margin-top:15px;
+}
+
+summary.vermas{
+    display:inline-block;
+    background:#ff006f;
+    color:white;
+    padding:10px 18px;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    list-style:none;
+}
+
+summary::-webkit-details-marker{
+    display:none;
+}
+
+details p{
+    margin-top:15px;
+    line-height:1.6;
+    text-align:justify;
+}
+
+/* ===== NUEVO ESTILO DINÁMICO PARA LOS BOTONES DE AGENDAR CITA ===== */
+.btn {
+    display: inline-block;
+    margin-top: 20px;
+    background: #35cd0b; /* verde  */
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.05rem;
+    box-shadow: 0 6px 15px rgba(255, 0, 111, 0.3);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: pulse-btn-cita 2.5s infinite ease-in-out;
+}
+
+.btn:hover {
+    transform: scale(1.08) rotate(2deg); /* Crece e imita un movimiento juguetón */
+    background: #e60064;
+    box-shadow: 0 10px 22px rgba(255, 0, 111, 0.5);
+    color: #fff;
+    animation-play-state: paused; /* Frena el pulso al interactuar */
+}
+
+/* Animación de pulso sutil para agendar */
+@keyframes pulse-btn-cita {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 6px 15px rgba(4, 255, 0, 0.3);
+    }
+    50% {
+        transform: scale(1.04);
+        box-shadow: 0 9px 20px rgba(4, 255, 0, 0.3);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 6px 15px rgba(4, 255, 0, 0.3);
+    }
+}
+
+
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,300px));
+    justify-content:center;
+    gap:20px;
+}
+footer{
+    background:#29a9ff;
+    color:#fff;
+    padding:20px 40px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+}
+.cloud{
+    position:absolute;
+    background:white;
+    border-radius:100px;
+    opacity:.8;
+}
+
+.c1{
+    width:160px;
+    height:60px;
+    top:80px;
+    left:-200px;
+    animation:move 35s linear infinite;
+}
+
+.c2{
+    width:120px;
+    height:50px;
+    top:180px;
+    right:-150px;
+    animation:move2 30s linear infinite;
+}
+
+.ball{
+    position:fixed;
+    bottom:-80px;
+    border-radius:50%;
+    opacity:.35;
+    animation:rise linear infinite;
+}
+
+@keyframes float{
+    50%{
+        transform:translateY(-12px);
+    }
+}
+
+@keyframes move{
+    to{
+        left:120%;
+    }
+}
+
+@keyframes move2{
+    to{
+        right:120%;
+    }
+}
+
+@keyframes rise{
+    to{
+        transform:translateY(-120vh);
+    }
+}
+
+.card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    display:block;
+    border-radius:15px;
+    margin-bottom:12px;
+}
+.cards a.card{
+    text-decoration:none;
+    color:inherit;
+    cursor:pointer;
+}
+
+.cards a.card:hover{
+    transform:translateY(-8px) scale(1.03);
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+}
+
+/*==============================
+SECCIÓN NOSOTROS
+==============================*/
+
+.info-section{
+
+padding:70px 10%;
+
+}
+
+.tabs{
+
+display:flex;
+
+flex-wrap:wrap;
+
+justify-content:center;
+
+gap:15px;
+
+margin:35px 0;
+
+}
+
+.tab{
+
+background:white;
+
+border:none;
+
+padding:15px 22px;
+
+border-radius:30px;
+
+cursor:pointer;
+
+font-weight:bold;
+
+font-size:16px;
+
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+
+transition:.3s;
+
+}
+
+.tab:hover{
+
+background:#29a9ff;
+
+color:white;
+
+transform:translateY(-3px);
+
+}
+
+.tab.active{
+
+background:#29a9ff;
+
+color:white;
+
+}
+
+.info-card{
+
+background:white;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 15px 35px rgba(0,0,0,.12);
+
+margin-top:20px;
+
+animation:fade .4s;
+
+}
+
+.contenido{
+
+display:none;
+
+}
+
+.contenido.active{
+
+display:block;
+
+animation:fade .4s;
+
+}
+
+@keyframes fade{
+
+from{
+
+opacity:0;
+
+transform:translateY(20px);
+
+}
+
+to{
+
+opacity:1;
+
+transform:translateY(0);
+
+}
+
+}
+
+/* ===== Botón flotante de redes ===== */
+
+.social-float{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+.social-float input{
+    display:none;
+}
+
+.social-btn{
+    width:65px;
+    height:65px;
+    background:#29a9ff;
+    color:#fff;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    cursor:pointer;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+    transition:.3s;
+}
+
+.social-btn:hover{
+    transform:scale(1.1);
+}
+
+.social-links{
+    position:absolute;
+    right:0;
+    bottom:75px;
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:.3s;
+}
+
+.social-float:hover .social-links{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+}
+.social-float:hover .social-links{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+
+.social-float input:checked ~ .social-links{
+    opacity:1;
+    pointer-events:auto;
+    transform:translateY(0);
+}
+
+.social-links a{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#fff;
+    font-size:24px;
+    text-decoration:none;
+    box-shadow:0 8px 18px rgba(0,0,0,.25);
+    transition:.3s;
+}
+
+.social-links a:hover{
+    transform:scale(1.15);
+}
+
+.facebook{
+    background:#1877F2;
+}
+
+.instagram{
+    background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);
+}
+
+.whatsapp{
+    background:#25D366;
+}
+
+
+/* ===== Redes sociales del footer ===== */
+
+.footer-social{
+    display:flex;
+    gap:18px;
+    align-items:center;
+}
+
+.footer-social a{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:#fff;
+    color:#29a9ff;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-decoration:none;
+    font-size:22px;
+    transition:0.3s;
+}
+
+.footer-social a:hover{
+    background:#FFD54F;
+    color:#333;
+    transform:translateY(-4px);
+}
+
+@media(max-width:768px){
+    footer{
+        flex-direction:column;
+        gap:15px;
+    }
+}
+
+/* ===== Colores dinámicos para la sección Actividades (Hover) ===== */
+.card-act {
+    border: 3px solid transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.act-jugando:hover {
+    border-color: #ff4f9a; /* Rosa */
+    background-color: #fffafc;
+}
+.act-leyendo:hover {
+    border-color: #29a9ff; /* Azul */
+    background-color: #f7fbff;
+}
+.act-refuerzo:hover {
+    border-color: #52d13d; /* Verde */
+    background-color: #f6fdf5;
+}
+.act-eventos:hover {
+    border-color: #ffd83b; /* Amarillo */
+    background-color: #fffdf5;
+}
+.act-padres:hover {
+    border-color: #8a45ff; /* Morado */
+    background-color: #faf7ff;
+}
+.act-concentracion:hover {
+    border-color: #ff9f43; /* Naranja */
+    background-color: #fffbf8;
+}
+.act-diversion:hover {
+    border-color: #00d2d3; /* Turquesa */
+    background-color: #f4ffff;
+}
+.act-lectoescritura:hover {
+    border-color: #ff6b6b; /* Rojo suave */
+    background-color: #fff8f8;
+}
+
+</style>
+
+</head>
+<body>
+    <header>
+    <div><strong>🌈 Ludo Parky Kids</strong></div>
+
+    <nav class="menu-navegacion">
+  <a href="#inicio" class="nav-item inicio">Inicio</a>
+  <a href="#nosotros" class="nav-item nosotros">Nosotros</a>
+  <a href="#actividades" class="nav-item actividades">Actividades</a>
+  <a href="#servicios" class="nav-item adultos">Servicios para Adultos</a>
+  <a href="#especializados" class="nav-item especializados">Servicios Especializados</a>
+  <a href="#pagos" class="nav-item pago">Métodos de pago</a>
+  <a href="#contacto" class="nav-item contacto">Contacto</a>
+</nav>
+
+</header>
+
+<!-- Sección Principal -->
+<section class="hero" id="inicio">
+
+    <!-- Nubes animadas -->
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+
+    <!-- Logo -->
+    <img src="logooos.png"
+         onerror="this.src='WhatsApp Image 2026-06-28 at 12.00.45 PM.jpeg'">
+
+    <!-- Título -->
+    <h1>Educamos, Cuidamos y transformamos vidas</h1>
+
+    <!-- Descripción -->
+    <p>
+        Aprendizaje, creatividad y diversión para los más pequeños.
+    </p>
+
+    <!-- AHORA: -->
+    <a class="btn-comenzar" href="#nosotros">
+        Comenzar
+    </a>
+</section>
+<!-- Sección Nosotros -->
+<section id="nosotros" style="background: rgba(255, 255, 255, 0.5); border-radius: 30px; margin: 20px 8%; padding: 50px 5%;">
+
+    <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+        <h2 style="color: #ff4f9a; font-size: 2.5rem; margin-bottom: 20px;">🌈 ¿Quiénes Somos?</h2>
+        
+        <p style="font-size: 1.15rem; line-height: 1.8; text-align: justify; color: #444;">
+            En <strong>Ludo Parky Kids</strong> somos una institución educativa de básica primaria en la ciudad de Barranquilla donde transformamos la enseñanza tradicional. Nacemos con el firme propósito de demostrar que el juego, la lúdica y la recreación son los motores principales para un aprendizaje significativo y feliz. 
+        </p>
+        
+        <br>
+        
+        <p style="font-size: 1.15rem; line-height: 1.8; text-align: justify; color: #444;">
+            No solo educamos la mente de nuestros niños; nos enfocamos en su bienestar físico y emocional, brindando al mismo tiempo un acompañamiento integral y cercano a los padres de familia para mitigar el estrés de la crianza A través de un modelo único que conecta la docencia, la seguridad, la salud y el sano esparcimiento, creamos un segundo hogar seguro, lleno de color, sonrisas y experiencias inolvidables.
+        </p>
+
+        <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 30px;">
+            <span style="background: #29a9ff; color: white; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">✨ Amor & Cuidado</span>
+            <span style="background: #52d13d; color: white; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">🛝 Aprendizaje Lúdico</span>
+            <span style="background: #ffd83b; color: #333; padding: 10px 20px; border-radius: 20px; font-weight: bold; font-size: 0.9rem;">🤝 Bienestar Familiar</span>
+        </div>
+    </div>
+
+</section>
+
+<section id="nosotros-info" class="info-section">
+
+    <h2>Nosotros</h2>
+
+    <div class="tabs">
+
+        <button class="tab active" onclick="mostrarInfo('resena', this)">
+            📖 Reseña
+        </button>
+
+        <button class="tab" onclick="mostrarInfo('mision', this)">
+            🎯 Misión y Visión
+        </button>
+
+        <button class="tab" onclick="mostrarInfo('junta', this)">
+            👥 Junta Directiva
+        </button>
+
+        <button class="tab" onclick="mostrarInfo('asamblea', this)">
+            🏛 Asamblea General
+        </button>
+
+        <button class="tab" onclick="mostrarInfo('gerente', this)">
+            👔 Gerente
+        </button>
+
+    </div>
+
+    <div class="info-card">
+
+        <div id="resena" class="contenido active">
+
+            <h3>📖 Reseña</h3>
+
+            <p>
+            El Colegio LUDOPARKY KIDS nace en el año 2026 en la ciudad de Barranquilla, por iniciativa de un grupo de socios fundadores que identificaron la necesidad de crear una institución de educación primaria diferente: un espacio donde el aprendizaje académico estuviera acompañado de bienestar físico y emocional tanto para los niños como para sus familias. La idea surgió al observar que muchos colegios tradicionales se enfocan únicamente en lo académico, dejando de lado el acompañamiento emocional a los padres de familia, quienes también atraviesan momentos de estrés en la crianza. De allí nace el nombre LUDOPARKY KIDS: la unión entre el juego ("Ludo"), la recreación ("Park") y el cuidado integral de los niños ("Kids"). Con un aporte inicial de capital de $10.000.000 —distribuido entre efectivo en banco y dotación de muebles y enseres escolares— los socios constituyeron legalmente la institución y adecuaron sus instalaciones para recibir cinco cursos de básica primaria (de Primero a Quinto), con capacidad para 50 estudiantes en total. Desde su apertura, el colegio se propuso integrar seis áreas de servicio fundamentales para su funcionamiento: docencia, administración, contaduría, sistemas, seguridad y salud en el trabajo (SISO), y bienestar/cosmetología, conformando un modelo de gestión integral, cercano y familiar. 
+            </p>
+
+        </div>
+
+        <div id="mision" class="contenido">
+
+            <h3>🎯 Misión</h3>
+
+            <p>
+            Brindar servicios integrales de educación, recreación, bienestar, seguridad y salud en el trabajo, cosmetología, administración y asesoría contable, promoviendo el desarrollo de niños, familias, empresas y comunidades mediante soluciones innovadoras, seguras y de alta calidad, que contribuyan al bienestar, el aprendizaje y el crecimiento sostenible. 
+            </p>
+
+            <h3 style="margin-top:30px;">🚀 Visión</h3>
+
+            <p>
+            Ser una empresa líder en servicios integrales de educación, bienestar, recreación, seguridad y salud en el trabajo, cosmetología, administración y asesoría contable, reconocida por su innovación, calidad e impacto social, contribuyendo al desarrollo de las familias, las empresas y las comunidades a nivel regional
+            </p>
+
+        </div>
+
+        <div id="junta" class="contenido">
+
+            <h3 style="color: #ff4f9a; font-size: 1.8rem; margin-bottom: 15px;">👥 Junta Directiva</h3>
+            <p style="margin-bottom: 25px; color: #555; line-height: 1.6;">
+                El órgano de gobierno y dirección estratégica de <strong>Ludo Parky Kids</strong> está liderado por los siguientes miembros elegidos:
+            </p>
+
+            <!-- Contenedor de la Junta Directiva -->
+            <div style="display: flex; flex-direction: column; gap: 15px; max-width: 600px; margin: 0 auto;">
+                
+                <!-- Presidente -->
+                <div style="background: #fffafc; border-left: 5px solid #ff4f9a; padding: 15px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <span style="background: #ff4f9a; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">👑 Presidente</span>
+                        <strong style="color: #333; font-size: 1.1rem; display: block;">DENIS JESÚS MÁRQUEZ MANOSALVA</strong>
+                        <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 2px;">C.C. No. 71.185.233</span>
+                    </div>
+                    <span style="font-size: 0.85rem; color: #ff4f9a; font-weight: bold; background: rgba(255, 79, 154, 0.1); padding: 5px 12px; border-radius: 20px;">Accionista Constituyente</span>
+                </div>
+
+                <!-- Vicepresidente -->
+                <div style="background: #f7fbff; border-left: 5px solid #29a9ff; padding: 15px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <span style="background: #29a9ff; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">✨ Vicepresidente</span>
+                        <strong style="color: #333; font-size: 1.1rem; display: block;">VALERIA LUCIA CAMARGO ZAMBRANO</strong>
+                        <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 2px;">C.C. 1.043.443.627</span>
+                    </div>
+                    <span style="font-size: 0.85rem; color: #29a9ff; font-weight: bold; background: rgba(41, 169, 255, 0.1); padding: 5px 12px; border-radius: 20px;">Accionista Constituyente</span>
+                </div>
+
+                <!-- Secretario(a) -->
+                <div style="background: #f6fdf5; border-left: 5px solid #52d13d; padding: 15px 20px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.04); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <span style="background: #52d13d; color: white; padding: 3px 10px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 5px;">📝 Secretario(a)</span>
+                        <strong style="color: #333; font-size: 1.1rem; display: block;">KEYLA ISABEL PALENCIA PIÑERES</strong>
+                        <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 2px;">C.C. 1.044.600.976</span>
+                    </div>
+                    <span style="font-size: 0.85rem; color: #52d13d; font-weight: bold; background: rgba(82, 209, 61, 0.1); padding: 5px 12px; border-radius: 20px;">Accionista Constituyente</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="asamblea" class="contenido">
+
+            <h3 style="color: #ff4f9a; font-size: 1.8rem; margin-bottom: 15px;">🏛 Asamblea General</h3>
+            <p style="margin-bottom: 25px; color: #555; line-height: 1.6;">
+                La Asamblea General de <strong>Ludo Parky Kids</strong> está conformada por nuestros orgullosos Accionistas Constituyentes, quienes unieron su visión y capital para fundar este hermoso proyecto educativo.
+            </p>
+
+            <!-- Contenedor en cuadrícula para los accionistas -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 15px;">
+                
+                <!-- Accionista 1 -->
+                <div style="background: #f7fbff; border-left: 4px solid #29a9ff; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">DENIS JESÚS MÁRQUEZ MANOSALVA</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. No. 71.185.233</span>
+                    <span style="font-size: 0.85rem; color: #29a9ff; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 2 -->
+                <div style="background: #fbf7ff; border-left: 4px solid #8a45ff; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">LESLIE ISABELL ACUÑA HERRERA</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. No. 22.551.943</span>
+                    <span style="font-size: 0.85rem; color: #8a45ff; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 3 -->
+                <div style="background: #fffdf5; border-left: 4px solid #ffd83b; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">RICARDO GUERRERO SANTOYO</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 10.262.665.29</span>
+                    <span style="font-size: 0.85rem; color: #ffd83b; font-weight: bold; filter: brightness(0.8); display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 4 -->
+                <div style="background: #fffafc; border-left: 4px solid #ff4f9a; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">VALERIA LUCIA CAMARGO ZAMBRANO</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 1.043.443.627</span>
+                    <span style="font-size: 0.85rem; color: #ff4f9a; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 5 -->
+                <div style="background: #f6fdf5; border-left: 4px solid #52d13d; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">KEYLA ISABEL PALENCIA PIÑERES</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 1.044.600.976</span>
+                    <span style="font-size: 0.85rem; color: #52d13d; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 6 -->
+                <div style="background: #f7fbff; border-left: 4px solid #29a9ff; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">SAND PAMELA CAMARGO DIAZ</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. No. 1.001.779.658</span>
+                    <span style="font-size: 0.85rem; color: #29a9ff; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 7 -->
+                <div style="background: #fbf7ff; border-left: 4px solid #8a45ff; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">ANGELICA MARÍA PÉREZ BARRIOS</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. No. 1.140.839.049</span>
+                    <span style="font-size: 0.85rem; color: #8a45ff; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 8 -->
+                <div style="background: #fffdf5; border-left: 4px solid #ffd83b; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">SARAY CASTRO INFANTE</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 1.140.873.739</span>
+                    <span style="font-size: 0.85rem; color: #ffd83b; font-weight: bold; filter: brightness(0.8); display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 9 -->
+                <div style="background: #fffafc; border-left: 4px solid #ff4f9a; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">GISSELLA OROZCO LIÑAN</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 1.045.765.889</span>
+                    <span style="font-size: 0.85rem; color: #ff4f9a; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 10 -->
+                <div style="background: #f6fdf5; border-left: 4px solid #52d13d; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">MILEDYS ALTAHONA ACOSTA</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 1.129.535.869</span>
+                    <span style="font-size: 0.85rem; color: #52d13d; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 11 -->
+                <div style="background: #f7fbff; border-left: 4px solid #29a9ff; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">SARAY MEJÍA VARGAS</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 1.004.335.725</span>
+                    <span style="font-size: 0.85rem; color: #29a9ff; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+                <!-- Accionista 12 -->
+                <div style="background: #fbf7ff; border-left: 4px solid #8a45ff; padding: 12px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.03);">
+                    <strong style="color: #333; font-size: 1.05rem; display: block;">CINTYA PARRA FONTALVO</strong>
+                    <span style="font-size: 0.85rem; color: #666; display: block; margin-top: 3px;">C.C. 1.048.324.162</span>
+                    <span style="font-size: 0.85rem; color: #8a45ff; font-weight: bold; display: block; margin-top: 2px;">✨ Accionista Constituyente</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="gerente" class="contenido">
+
+            <h3 style="color: #ff4f9a; font-size: 1.8rem; margin-bottom: 15px;">👔 Representación Legal</h3>
+            <p style="margin-bottom: 25px; color: #555; line-height: 1.6;">
+                La gestión administrativa, legal y operativa de <strong>Ludo Parky Kids</strong> está bajo la responsabilidad y el liderazgo de nuestros representantes legales:
+            </p>
+
+            <!-- Contenedor en cuadrícula de 2 columnas para los gerentes -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 800px; margin: 0 auto;">
+                
+                <!-- Representante Legal Principal -->
+                <div style="background: #fffdf5; border: 2px dashed #ffd83b; padding: 20px; border-radius: 15px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); text-align: center; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: #ffd83b;"></div>
+                    <div style="background: rgba(255, 216, 59, 0.15); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 10px auto 15px;">
+                        <i class="fas fa-user-tie" style="color: #ffd83b; font-size: 24px; filter: brightness(0.8);"></i>
+                    </div>
+                    <span style="background: #ffd83b; color: #333; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 10px;">💼 Representante Principal</span>
+                    <strong style="color: #333; font-size: 1.15rem; display: block; line-height: 1.3;">RICARDO GUERRERO SANTOYO</strong>
+                    <span style="font-size: 0.9rem; color: #666; display: block; margin-top: 5px;">C.C. 1.026.266.529</span>
+                </div>
+
+                <!-- Representante Legal Suplente -->
+                <div style="background: #fbf7ff; border: 2px dashed #8a45ff; padding: 20px; border-radius: 15px; box-shadow: 0 6px 18px rgba(0,0,0,0.04); text-align: center; position: relative; overflow: hidden;">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: #8a45ff;"></div>
+                    <div style="background: rgba(138, 69, 255, 0.1); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 10px auto 15px;">
+                        <i class="fas fa-user-shield" style="color: #8a45ff; font-size: 24px;"></i>
+                    </div>
+                    <span style="background: #8a45ff; color: white; padding: 4px 12px; border-radius: 15px; font-size: 0.8rem; font-weight: bold; display: inline-block; margin-bottom: 10px;">🤝 Representante Suplente</span>
+                    <strong style="color: #333; font-size: 1.15rem; display: block; line-height: 1.3;">LESLIE ISABELL ACUÑA HERRERA</strong>
+                    <span style="font-size: 0.9rem; color: #666; display: block; margin-top: 5px;">C.C. 22.551.943</span>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- Sección Actividades -->
+ 
+<!-- Sección Actividades -->
+<section id="actividades">
+
+    <h2>Actividades</h2>
+    <br>
+
+    <div class="cards">
+
+        <!-- Imagen 1: Jugando -->
+        <div class="card card-act act-jugando">
+            <img src="jugando.png" alt="Niños jugando con bloques">
+            <h3>🛝 Jugando</h3>
+            <p>Descubrimos el mundo y aprendemos mientras jugamos.</p>
+        </div>
+
+        <!-- Imagen 2: Leyendo -->
+        <div class="card card-act act-leyendo">
+            <img src="leyendo.png" alt="Niños leyendo juntos">
+            <h3>📖 Leyendo</h3>
+            <p>Imaginamos sin límites y abrimos puertas a grandes aventuras.</p>
+        </div>
+
+        <!-- Imagen 3: Refuerzo Académico -->
+        <div class="card card-act act-refuerzo">
+            <img src="refuerzo.png" alt="Maestra ayudando a niños a escribir">
+            <h3>✍️ Refuerzo</h3>
+            <p>Acompañamos tu aprendizaje paso a paso para crecer juntos.</p>
+        </div>
+
+        <!-- Imagen 4: Eventos -->
+        <div class="card card-act act-eventos">
+            <img src="evento.png" alt="Celebración de cumpleaños de niños">
+            <h3>🎉 Eventos</h3>
+            <p>Creamos recuerdos y celebramos momentos inolvidables.</p>
+        </div>
+
+        <!-- Imagen 5: Escuela de Padres -->
+        <div class="card card-act act-padres">
+            <img src="escuela.png" alt="Escuela de Padres Ludo Parky Kids">
+            <h3>👨‍👩‍👧‍👦 Escuela de Padres</h3>
+            <p>Orientación, apoyo y herramientas esenciales para una crianza positiva y familias que educan juntas.</p>
+        </div>
+
+        <!-- Imagen 6: Concentración y Clasificación de Colores -->
+        <div class="card card-act act-concentracion">
+            <img class="full-img" src="concentracion.png" alt="Actividad de concentración y clasificación de colores Ludo Parky Kids">
+            <h3>🧩 Concentración</h3>
+            <p>Estimulamos el desarrollo cognitivo, la motricidad fina y la clasificación de colores mediante el juego enfocado.</p>
+        </div>
+
+        <!-- Imagen 7: Juegos y Diversión -->
+        <div class="card card-act act-diversion">
+            <img class="full-img" src="juegos.png" alt="Juegos y diversión Ludo Parky Kids">
+            <h3>🎲 Juegos y Diversión</h3>
+            <p>A través del juego, los niños aprenden concentración, figuras, colores y el orden de las actividades desarrolladas dentro y fuera del aula.</p>
+        </div>
+
+        <!-- Imagen 8: Lectoescritura -->
+        <div class="card card-act act-lectoescritura">
+            <img class="full-img" src="escritura.png" alt="Actividad de lectoescritura Ludo Parky Kids">
+            <h3>📝 Lectoescritura</h3>
+            <p>Potenciamos las habilidades de lectoescritura asociando sílabas y colores de forma visual, dinámica y divertida.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Sección Galería -->
+<!-- Sección Servicios para Adultos -->
+<!-- Sección Servicios Especializados -->
+
+
+
+<section id="servicios">
+
+<h2>Servicios para Adultos</h2>
+<br>
+
+<div class="gallery">
+
+    <!-- Servicio 1: Bambuterapia -->
+    <div class="card card-adulto srv-bambu">
+
+        <img src="bambu.png" alt="Epilación de media pierna">
+
+        <h3>✨ Bambuterapia</h3>
+
+        <details>
+            <summary class="vermas">
+                Ver más
+            </summary>
+            <p>
+                Disfruta de un masaje relajante con cañas de bambú, ideal para niños y adultos. 
+                Esta técnica ayuda a aliviar la tensión muscular, mejorar la circulación, favorecer la relajación y brindar una agradable sensación de bienestar. 
+                Una experiencia reconfortante que combina descanso y cuidado corporal.
+            </p>
+        </details>
+
+        <a class="btn" href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20el%20servicio%20de%20Bambuterapia." target="_blank">
+            Agendar cita
+        </a>
+
+    </div>
+
+    <!-- Servicio 2: Epilación de cejas -->
+    <div class="card card-adulto srv-cejas">
+
+        <img src="cejas.png" alt="Epilación de cejas">
+
+        <h3>✨ Epilación de cejas</h3>
+
+        <details>
+            <summary class="vermas">
+                Ver más
+            </summary>
+            <p>
+                Realzamos tu mirada con un diseño personalizado mediante
+                visagismo, analizando las proporciones y facciones de tu
+                rostro para crear la forma de ceja que mejor te favorece.
+                <br><br>
+                La depilación se realiza con cera, logrando un acabado
+                limpio, preciso y natural.
+            </p>
+        </details>
+
+        <a class="btn" href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20el%20servicio%20de%20Epilación%20de%20cejas." target="_blank">
+            Agendar cita
+        </a>
+
+    </div>
+
+    <!-- Servicio 3: Higiene Facial -->
+    <div class="card card-adulto srv-facial">
+
+        <img src="facial.png" alt="Epilación de bikini">
+
+        <h3>✨ Higiene Facial</h3>
+
+        <details>
+            <summary class="vermas">
+                Ver más
+            </summary>
+            <p>
+                Disfruta de una experiencia de limpieza y cuidado de la piel diseñada para niños y adultos. 
+                El servicio incluye limpieza, exfoliación, mascarilla e hidratación, utilizando productos adecuados
+                para cada tipo de piel y edad. Ayuda a eliminar impurezas, dejar la piel más suave y luminosa, 
+                y promover una sensación de frescura, bienestar y relajación.
+            </p>
+        </details>
+
+        <a class="btn" href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20el%20servicio%20de%20Higiene%20Facial." target="_blank">
+            Agendar cita
+        </a>
+
+    </div>
+
+    <!-- Servicio 4: Pintucarita Infantil -->
+    <div class="card card-adulto srv-pintucarita">
+
+        <img src="pintucarita.png" alt="Epilación de axilas">
+
+        <h3>✨ pintucarita Infantil</h3>
+
+        <details>
+            <summary class="vermas">
+                Ver más
+            </summary>
+            <p>
+                Diversión y color para los más pequeños! Nuestro servicio de pintucaritas 
+                incluye diseños creativos y personalizados como mariposas, superhéroes, animales, princesas y mucho más.
+                <br><br>
+                Utilizamos pinturas hipoalergénicas y aptas para niños,
+                aplicadas con cuidado para que cada experiencia sea segura, cómoda y llena de sonrisas.
+            </p>
+        </details>
+
+        <a class="btn" href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20agendar%20una%20cita%20para%20el%20servicio%20de%20Pintucarita%20Infantil." target="_blank">
+            Agendar cita
+        </a>
+
+    </div>
+
+</div>
+</section>
+
+<!-- Sección Servicios Especializados -->
+<section id="especializados">
+
+    <h2>Servicios Especializados</h2>
+    <br>
+
+    <div class="cards">
+
+        <!-- Tarjeta 1: Gestión Administrativa Empresarial -->
+        <a class="card card-esp esp-admin"
+           href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20el%20servicio%20de%20Gestión%20Administrativa%20Empresarial."
+           target="_blank">
+            <img class="full-img" src="administrativa.png" alt="Gestión Administrativa Empresarial Ludo Parky Kids">
+            <h3>⭐ Gestión Administrativa Empresarial</h3>
+            <p>Haz clic aquí para solicitar información por WhatsApp.</p>
+        </a>
+
+        <!-- Tarjeta 2: Seguridad y Salud en el Trabajo -->
+        <a class="card card-esp esp-seguridad"
+           href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20el%20servicio%20de%20Seguridad%20y%20Salud%20en%20el%20Trabajo."
+           target="_blank">
+           <img class="full-img" src="seguridadd.png" alt="Seguridad y Salud en el Trabajo">
+            <h3>⭐ Seguridad y Salud en el Trabajo</h3>
+            <p>Haz clic aquí para solicitar información por WhatsApp.</p>
+        </a>
+
+        <!-- Tarjeta 3: Servicios Contables -->
+        <a class="card card-esp esp-contable"
+           href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20el%20servicio%20de%20Servicios%20Contables."
+           target="_blank">
+           <img class="full-img" src="contable.png" alt="Servicios Contables">
+            <!-- Nota: Si consigues imagen para esta tarjeta, puedes agregarla aquí igual que las otras -->
+            <h3>⭐ Servicios Contables</h3>
+            <p>Haz clic aquí para solicitar información por WhatsApp.</p>
+        </a>
+
+        <!-- Tarjeta 4: Sistemas Informáticos -->
+        <a class="card card-esp esp-sistemas"
+           href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20el%20servicio%20de%20Sistemas%20Informáticos."
+           target="_blank">
+           <img class="full-img" src="sistemass.png" alt="Sistemas Informaticos">
+            <h3>⭐ Sistemas Informáticos</h3>
+            <p>Haz clic aquí para solicitar información por WhatsApp.</p>
+        </a>
+
+        <!-- Tarjeta 5: Cosmetología  -->
+        <a class="card card-esp esp-cosmetologia"
+           href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20el%20servicio%20de%20Cosmetología%20y%20Estética."
+           target="_blank">
+           <img class="full-img" src="cosmetologiaa.png" alt="Cosmetología y Estética">
+            <h3>⭐ Cosmetología y Estética</h3>
+            <p>Haz clic aquí para agendar tu valoración integral por WhatsApp.</p>
+        </a>
+
+        <!-- Tarjeta 6: Preescolar -->
+        <a class="card card-esp esp-preescolar"
+           href="https://wa.me/573115715748?text=Hola,%20me%20interesa%20el%20servicio%20de%20Preescolar."
+           target="_blank">
+           <img class="full-img" src="preescolar.png" alt="Preescolar">
+            <h3>⭐ Preescolar</h3>
+            <p>Haz clic aquí para solicitar información por WhatsApp.</p>
+        </a>
+
+    </div> <!-- Cierra las tarjetas de Servicios Especializados -->
+</section> <!-- Cierra la sección de Servicios Especializados -->
+
+<!-- CREACIÓN DE LA SECCIÓN DE MÉTODOS DE PAGO -->
+<section id="pagos">
+    <h2 style="text-align: center; color: #ff4f9a; font-size: 2.5rem; margin-bottom: 20px;">💳 Métodos de Pago</h2>
+    <br>
+    
+    <!-- Estilos locales especiales para las animaciones y colores al pasar el cursor (Hover) -->
+
+
+    <style>
+        .pay-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px;
+            min-height: 320px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid transparent;
+            cursor: pointer;
+        }
+
+        .pay-card img {
+            width: auto;
+            height: 80px;
+            object-fit: contain;
+            margin-bottom: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        /* Animación general de la tarjeta */
+        .pay-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Animación del logo interno */
+        .pay-card:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Variaciones de colores individuales al pasar el cursor */
+        .card-daviplata:hover {
+            border-color: #ff4f9a; /* Rosa Ludo */
+            background-color: #fffafc;
+        }
+        .card-bancolombia:hover {
+            border-color: #29a9ff; /* Azul Ludo */
+            background-color: #f7fbff;
+        }
+        .card-tarjetas:hover {
+            border-color: #ffd83b; /* Amarillo Ludo */
+            background-color: #fffdf5;
+        }
+        .card-pse:hover {
+            border-color: #52d13d; /* Verde Ludo */
+            background-color: #f6fdf5;
+        }
+        .card-efectivo:hover {
+            border-color: #8a45ff; /* Morado Ludo */
+            background-color: #faf7ff;
+        }
+
+        /* 1. Añade suavidad y movimiento a los botones */
+.nav-item {
+  text-decoration: none;
+  font-weight: bold;
+  color: #374151; /* Tu color gris oscuro base */
+  display: inline-block;
+  
+  /* Esto hace que la transición de color y movimiento sea suave */
+  transition: color 0.3s ease, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* 2. Añade el efecto de "flotar" y crecer al pasar el cursor */
+.nav-item:hover {
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* 3. Añade los colores únicos para cada pestaña */
+.inicio:hover { color: #ef4444; }         /* Rojo */
+.nosotros:hover { color: #f97316; }       /* Naranja */
+.actividades:hover { color: #f59e0b; }    /* Amarillo */
+.adultos:hover { color: #10b981; }        /* Verde */
+.especializados:hover { color: #3b82f6; } /* Azul */
+.pago:hover { color: #8b5cf6; }           /* Morado */
+.contacto:hover { color: #ec4899; }       /* Rosa */
+
+
+/* ===== Colores dinámicos para Servicios para Adultos (Hover) ===== */
+.card-adulto {
+    border: 3px solid transparent;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Servicio 1: Bambuterapia (Verde agua/Turquesa) */
+.srv-bambu:hover {
+    border-color: #00d2d3;
+    background-color: #f4ffff;
+}
+
+/* Servicio 2: Epilación de cejas (Rosa Ludo) */
+.srv-cejas:hover {
+    border-color: #ff4f9a;
+    background-color: #fffafc;
+}
+
+/* Servicio 3: Higiene Facial (Azul Ludo) */
+.srv-facial:hover {
+    border-color: #29a9ff;
+    background-color: #f7fbff;
+}
+
+/* Servicio 4: Pintucarita Infantil (Amarillo Ludo) */
+.srv-pintucarita:hover {
+    border-color: #ffd83b;
+    background-color: #fffdf5;
+}
+
+/* ===== Colores dinámicos para Servicios Especializados (Hover) ===== */
+.card-esp {
+    border: 3px solid transparent !important;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+/* Tarjeta 1: Gestión Administrativa (Azul Ludo) */
+.esp-admin:hover {
+    border-color: #29a9ff !important;
+    background-color: #f7fbff !important;
+}
+
+/* Tarjeta 2: Seguridad y Salud (Verde Ludo) */
+.esp-seguridad:hover {
+    border-color: #52d13d !important;
+    background-color: #f6fdf5 !important;
+}
+
+/* Tarjeta 3: Servicios Contables (Morado Ludo) */
+.esp-contable:hover {
+    border-color: #8a45ff !important;
+    background-color: #faf7ff !important;
+}
+
+/* Tarjeta 4: Sistemas Informáticos (Naranja) */
+.esp-sistemas:hover {
+    border-color: #ff9f43 !important;
+    background-color: #fffbf8 !important;
+}
+
+/* Tarjeta 5: Cosmetología y Estética (Rosa Ludo) */
+.esp-cosmetologia:hover {
+    border-color: #ff4f9a !important;
+    background-color: #fffafc !important;
+}
+
+/* Tarjeta 6: Preescolar (Fucsia/Rosa preescolar) */
+.esp-preescolar:hover {
+    border-color: #ff3385 !important;
+    background-color: #fff5f8 !important;
+}
+    </style>
+
+    <div class="cards">
+
+        <!-- Daviplata (Rosa) -->
+        <div class="pay-card card-daviplata">
+            <img src="davidplata.png" alt="Daviplata">
+            <h3>Daviplata</h3>
+            <p style="font-size: 0.95rem; color: #666; margin-top: 5px; line-height: 1.4; text-align: center;">Transfiere de forma rápida y segura directamente desde tu celular.</p>
+        </div>
+
+        <!-- Bancolombia (Azul) -->
+        <div class="pay-card card-bancolombia">
+            <img src="bancolombia.png" alt="Bancolombia">
+            <h3>Bancolombia</h3>
+            <p style="font-size: 0.95rem; color: #666; margin-top: 5px; line-height: 1.4; text-align: center;">Transferencias directas a nuestra cuenta de ahorros autorizada.</p>
+        </div>
+
+        <!-- Tarjetas de Crédito (Amarillo) -->
+        <div class="pay-card card-tarjetas">
+            <img src="tarjetas.png" alt="Tarjetas de Crédito">
+            <h3>Tarjetas de Crédito</h3>
+            <p style="font-size: 0.95rem; color: #666; margin-top: 5px; line-height: 1.4; text-align: center;">Aceptamos las principales franquicias: Visa, Mastercard y American Express.</p>
+        </div>
+
+        <!-- PSE (Verde) -->
+        <div class="pay-card card-pse">
+            <img src="pse.png" alt="PSE">
+            <h3>PSE</h3>
+            <p style="font-size: 0.95rem; color: #666; margin-top: 5px; line-height: 1.4; text-align: center;">Paga en línea de forma segura y al instante desde cualquier entidad bancaria.</p>
+        </div>
+
+        <!-- Efectivo (Morado) -->
+        <div class="pay-card card-efectivo">
+            <img src="efectivo.png" alt="Efectivo">
+            <h3>Efectivo</h3>
+            <p style="font-size: 0.95rem; color: #666; margin-top: 5px; line-height: 1.4; text-align: center;">Realiza tus pagos presenciales en nuestras oficinas administrativas de manera tradicional.</p>
+        </div>
+
+    </div> <!-- Cierra las tarjetas de pago -->
+</section> <!-- Cierra la sección #pagos -->
+
+<!-- Sección Contacto -->
+
+
+<section id="contacto">
+
+    <h2>Contacto</h2>
+    <br>
+
+    <form onsubmit="alert('¡Gracias por contactarnos!'); return false;">
+
+        <input
+            style="width:100%;padding:12px;margin:8px 0"
+            placeholder="Nombre">
+
+        <input
+            style="width:100%;padding:12px;margin:8px 0"
+            placeholder="Correo">
+
+        <textarea
+            style="width:100%;padding:12px;margin:8px 0;height:120px"
+            placeholder="Mensaje"></textarea>
+
+        <button class="btn">
+            Enviar
+        </button>
+
+    </form>
+
+</section>
+
+
+
+<!-- Pie de página -->
+<footer>
+
+    <div>
+        <p>© 2026 Ludo Parky Kids</p>
+        <p style="font-size: 0.9rem; margin-top: 5px; opacity: 0.9;">
+            <i class="fas fa-map-marker-alt" style="margin-right: 5px; color: #FFD54F;"></i> 
+            Barranquilla, Colombia
+            <p style="font-size: 0.85rem; opacity: 0.8;">Carrera 24# 57-63  -  Barrio los Andes</p>
+        </p>
+    </div>
+
+    <div class="footer-social">
+
+        <a href="https://www.facebook.com/share/17rRWqP2VK/"
+           target="_blank"
+           aria-label="Facebook">
+            <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.instagram.com/ludoparkykids?igsh=MXd5dGgxYThlODUzaw=="
+           target="_blank"
+           aria-label="Instagram">
+            <i class="fab fa-instagram"></i>
+        </a>
+
+        <a href="https://wa.me/573115715748"
+           target="_blank"
+           aria-label="WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+
+    </div>
+
+    
+
+</footer>
+
+<script>
+
+// Crear 20 pelotas de colores flotando
+for(let i = 0; i < 20; i++){
+
+    let b = document.createElement('div');
+
+    b.className = 'ball';
+
+    let s = 20 + Math.random() * 40;
+
+    b.style.width = s + 'px';
+    b.style.height = s + 'px';
+
+    b.style.left = Math.random() * 100 + 'vw';
+
+    b.style.background = [
+        '#ff4f9a',
+        '#ffd83b',
+        '#29a9ff',
+        '#52d13d',
+        '#8a45ff'
+    ][i % 5];
+
+    b.style.animationDuration =
+        (8 + Math.random() * 8) + 's';
+
+    document.body.appendChild(b);
+}
+
+</script>
+
+<script>
+
+function mostrarInfo(id, boton){
+
+const contenidos=document.querySelectorAll(".contenido");
+
+contenidos.forEach(c=>{
+
+c.classList.remove("active");
+
+});
+
+document.getElementById(id).classList.add("active");
+
+const tabs=document.querySelectorAll(".tab");
+
+tabs.forEach(t=>{
+
+t.classList.remove("active");
+
+});
+
+boton.classList.add("active");
+
+}
+
+</script>
+
+
+</div>
+</body>
+</html>
